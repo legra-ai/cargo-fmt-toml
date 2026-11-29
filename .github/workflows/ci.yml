@@ -19,6 +19,7 @@ jobs:
     needs: prepare
     uses: legra-ai/github-actions/.github/workflows/cargo-maintenance.yml@e810aeb5bb44fcc25473901a4797035876eb2b66
     with:
+      release-bump: patch
       breaking-change-bump: minor
       crate-name: cargo-fmt-toml
       kind: binary
