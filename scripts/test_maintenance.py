@@ -12,6 +12,19 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class MaintenancePolicyTests(unittest.TestCase):
+    def test_shared_policy_actions_are_grouped_without_changing_security_updates(self):
+        config = (ROOT / '.github/dependabot.yml').read_text()
+        _, actions = config.split('package-ecosystem: github-actions', 1)
+        self.assertRegex(
+            actions,
+            r'shared-policy-actions:\n        applies-to: version-updates\n'
+            r'        patterns: \["legra-ai/github-actions\*"\]\n'
+            r'      compatible-updates:\n        exclude-patterns: \["legra-ai/github-actions\*"\]',
+        )
+        self.assertIn('security-updates:\n        applies-to: security-updates\n'
+                      '        patterns: ["*"]', actions)
+        self.assertIn('prefix: "ci(deps)"', actions)
+
     def test_completion_gate_rejects_every_incomplete_pipeline_result(self):
         workflow = (ROOT / '.github/workflows/ci.yml').read_text()
         self.assertIn('  test:\n', workflow)
@@ -52,7 +65,8 @@ class MaintenancePolicyTests(unittest.TestCase):
 
     def test_daily_scoped_maintenance(self):
         config = (ROOT / '.github/dependabot.yml').read_text()
-        self.assertEqual(config.count('interval: daily'), 2)
+        self.assertEqual(config.count('interval: cron'), 2)
+        self.assertIn('cronjob: "52 1 * * *"', config)
         self.assertNotIn('include: scope', config)
         self.assertIn('prefix: "build(deps)"', config)
         self.assertIn('security-updates:', config)
