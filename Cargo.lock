@@ -173,7 +173,7 @@ dependencies = [
 
 [[package]]
 name = "cargo-fmt-toml"
-version = "1.0.56"
+version = "1.0.57"
 dependencies = [
  "anyhow",
  "async-fs-io",
