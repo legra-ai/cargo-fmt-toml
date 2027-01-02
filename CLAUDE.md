@@ -93,6 +93,9 @@ cargo clippy --all-targets --all-features -- -D warnings -W missing-docs
 - **Clippy**: Pinned compiler with strict settings (max 120 lines/function,
   nesting threshold 5)
 - **Disallowed variable names**: foo, bar, baz, qux, i, n
+- All I/O is asynchronous and file I/O goes through
+  `async-fs-io`: see
+  `docs/decisions/0001-asynchronous-io-through-async-fs-io.md`.
 
 ## Architecture
 
